@@ -1,0 +1,141 @@
+# 🚀 EVORULES - Testing Commands Summary
+
+## 📋 All Commands at a Glance
+
+---
+
+## ⚡ Essential Commands
+
+### Run Unit Tests
+```
+python test_game.py
+```
+✅ **Tests**: 20 unit tests  
+⏱️ **Time**: ~7ms  
+✅ **Expected**: All 20 tests pass
+
+---
+
+### Run Interactive Demos
+```
+python demo.py
+```
+✅ **Shows**: 8 interactive demonstrations  
+📝 **Choose**: Options 1-8  
+⏱️ **Time**: 2-5 minutes per demo
+
+---
+
+### Play Classic Mode
+```
+python game_engine.py
+```
+Select: Mode 1 → Difficulty 2 → RL: y → Size: 10  
+🎮 **Controls**: W/A/S/D to move, H for hint, Q to quit
+
+---
+
+### Play AI vs Player
+```
+python game_engine.py
+```
+Select: Mode 2 → Difficulty 2 → RL: n → Size: 8  
+🤖 **Races**: You vs AI on same maze
+
+---
+
+### Play Chaos Mode
+```
+python game_engine.py
+```
+Select: Mode 3 → Difficulty 3 → RL: y → Size: 10  
+🌪️ **Challenge**: Rules change every 20 moves
+
+---
+
+## 🎯 Common Test Scenarios
+
+### Scenario 1: Quick Verification (2 minutes)
+```
+python test_game.py       # Check all tests pass
+python demo.py            # Choose option 8
+```
+
+### Scenario 2: Full Testing (10 minutes)
+```
+python test_game.py       # Unit tests (1 min)
+python demo.py            # Demo (3 min)
+python game_engine.py     # Easy mode (3 min)
+python game_engine.py     # Hard mode (3 min)
+```
+
+### Scenario 3: Feature Testing (15 minutes)
+```
+python test_game.py       # Tests (1 min)
+python game_engine.py     # Classic (3 min)
+python game_engine.py     # AI vs Player (3 min)
+python game_engine.py     # Chaos (3 min)
+python demo.py            # Complete demo (5 min)
+```
+
+---
+
+## 📊 Test Coverage
+
+| Component | Test Type | Command | Expected |
+|-----------|-----------|---------|----------|
+| Maze Generation | Unit test | `python test_game.py` | ✅ Pass |
+| Player System | Unit test | `python test_game.py` | ✅ Pass |
+| Rules Engine | Unit test | `python test_game.py` | ✅ Pass |
+| Hint System | Unit test | `python test_game.py` | ✅ Pass |
+| RL Agent | Unit test | `python test_game.py` | ✅ Pass |
+| Game Loop | Integration | `python game_engine.py` | ✅ Playable |
+| AI vs Player | Integration | Mode 2 in game | ✅ Works |
+| Chaos Mode | Integration | Mode 3 in game | ✅ Works |
+
+---
+
+## 🧪 Quick Copy-Paste Commands
+
+**Test Everything in Order:**
+
+```powershell
+# 1. Unit Tests
+cd E:\EvoRules
+python test_game.py
+
+# 2. Interactive Demo
+python demo.py
+
+# 3. Play Game
+python game_engine.py
+```
+
+---
+
+## 📁 See Also
+
+- **TESTING_COMMANDS.md** - Detailed testing commands
+- **QUICK_REFERENCE.md** - Quick lookup guide
+- **EVORULES_GUIDE.md** - Complete documentation
+- **test_game.py** - Source of unit tests
+- **demo.py** - Source of interactive demos
+
+---
+
+## ✅ Verification Checklist
+
+After running tests, you should see:
+
+- ✅ Unit tests: 20/20 passing
+- ✅ Demo: All 8 options working
+- ✅ Classic mode: Game playable
+- ✅ AI vs Player: Both agents compete
+- ✅ Chaos mode: Rules change visible
+- ✅ Easy/Medium/Hard: All difficulties work
+- ✅ Grid sizes: 5x5 to 20x20 working
+
+---
+
+**Everything tested and ready to use!** 🎮
+
