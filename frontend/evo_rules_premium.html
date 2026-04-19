@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvoRules - The Adaptive Grid Game ✨</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Peaceful Color Palette */
+            --sky-100: #e0f2fe;
+            --sky-200: #bae6fd;
+            --sky-300: #7dd3fc;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            
+            --violet-100: #ede9fe;
+            --violet-200: #ddd6fe;
+            --violet-400: #a78bfa;
+            --violet-500: #8b5cf6;
+            --violet-600: #7c3aed;
+            
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            
+            --rose-400: #fb7185;
+            --rose-500: #f43f5e;
+            
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            
+            /* Borders */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--violet-100) 50%, var(--pink-100) 100%);
+            min-height: 100vh;
+            color: var(--slate-800);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Particles */
+        .bg-particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float-particle 20s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .particle:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--violet-400), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--sky-400), transparent);
+            top: 60%;
+            left: 70%;
+            animation-delay: -7s;
+        }
+
+        .particle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--pink-400), transparent);
+            top: 80%;
+            left: 20%;
+            animation-delay: -14s;
+        }
+
+        .particle:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, var(--emerald-400), transparent);
+            top: 30%;
+            left: 80%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(30px, -40px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-20px, -20px) scale(0.9);
+                opacity: 0.2;
+            }
+            75% {
+                transform: translate(40px, 30px) scale(1.05);
+                opacity: 0.4;
+            }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            display: inline-block;
+            position: relative;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .logo {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--violet-600) 0%, var(--sky-500) 50%, var(--pink-500) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.05em;
+            position: relative;
+            animation: gradient-shift 5s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .logo-icon {
+            font-size: clamp(2rem, 4vw, 3rem);
+            display: inline-block;
+            animation: bounce-gentle 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--slate-600);
+            font-weight: 500;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Main Layout */
+        .game-layout {
+            display: grid;
+            grid-template-columns: minmax(300px, 1fr) 380px;
+            gap: var(--spacing-xl);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Glass Card Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: var(--radius-2xl);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--shadow-xl);
+            padding: var(--spacing-xl);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-2xl);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Game Board */
+        .game-board {
+            aspect-ratio: 1;
+            max-width: 700px;
+            margin: 0 auto var(--spacing-xl);
+            background: linear-gradient(135deg, var(--slate-50), var(--sky-50));
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .cell {
+            background: linear-gradient(135deg, var(--slate-50), white);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 2vw, 2rem);
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cell::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cell:hover::before {
+            opacity: 1;
+        }
+
+        .cell.wall {
+            background: linear-gradient(135deg, var(--slate-600), var(--slate-700));
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4), var(--shadow-md);
+        }
+
+        .cell.start {
+            background: linear-gradient(135deg, var(--emerald-400), var(--emerald-600));
+            color: white;
+            animation: pulse-start 2.5s ease-in-out infinite;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+        }
+
+        @keyframes pulse-start {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+            }
+            50% {
+                transform: scale(0.95);
+                box-shadow: 0 0 35px rgba(16, 185, 129, 0.7);
+            }
+        }
+
+        .cell.exit {
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            color: white;
+            animation: pulse-exit 2.5s ease-in-out infinite 1.25s;
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+        }
+
+        @keyframes pulse-exit {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+            }
+            50% {
+                transform: scale(0.95);
+                box-shadow: 0 0 35px rgba(236, 72, 153, 0.7);
+            }
+        }
+
+        .cell.player {
+            background: linear-gradient(135deg, var(--violet-500), var(--violet-600));
+            color: white;
+            transform: scale(1.15);
+            z-index: 10;
+            animation: player-pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 50px rgba(139, 92, 246, 0.4);
+            filter: brightness(1.1);
+        }
+
+        @keyframes player-pulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 50px rgba(139, 92, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(139, 92, 246, 1), 0 0 70px rgba(139, 92, 246, 0.6);
+            }
+        }
+
+        /* Control Pad */
+        .controls-section {
+            margin-top: var(--spacing-xl);
+        }
+
+        .control-pad {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-areas:
+                ". up ."
+                "left down right"
+                ". hint .";
+            gap: var(--spacing-sm);
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .control-btn {
+            padding: var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(135deg, var(--violet-500), var(--violet-600));
+            color: white;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .control-btn:hover::before {
+            opacity: 1;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-xl), var(--shadow-glow);
+        }
+
+        .control-btn:active {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .control-btn.up { grid-area: up; }
+        .control-btn.left { grid-area: left; }
+        .control-btn.down { grid-area: down; }
+        .control-btn.right { grid-area: right; }
+        
+        .control-btn.hint {
+            grid-area: hint;
+            background: linear-gradient(135deg, var(--amber-400), var(--amber-500));
+        }
+
+        .control-btn.hint:hover {
+            box-shadow: var(--shadow-xl), 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Sidebar Stats */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            animation: fadeInRight 0.8s ease 0.4s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .stat-card:hover {
+            transform: translateX(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+            animation: rotate-gentle 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate-gentle {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .stat-title {
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--violet-600), var(--sky-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.2;
+        }
+
+        /* Energy Bar */
+        .energy-bar-container {
+            margin-top: var(--spacing-md);
+        }
+
+        .energy-bar {
+            width: 100%;
+            height: 28px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--emerald-400) 0%, var(--amber-400) 50%, var(--rose-400) 100%);
+            border-radius: var(--radius-full);
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+
+        .energy-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+            animation: shimmer-slide 2.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer-slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        /* Message Box */
+        .message-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(99, 102, 241, 0.15));
+            border-left: 4px solid var(--violet-500);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            animation: slideInFromLeft 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--shadow-md);
+            color: var(--slate-700);
+            font-weight: 500;
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-2xl);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: modalBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+        }
+
+        @keyframes modalBounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: var(--spacing-lg);
+            animation: iconBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(-10deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        .modal h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            background: linear-gradient(135deg, var(--violet-600), var(--pink-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .modal p {
+            color: var(--slate-600);
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--violet-500), var(--violet-600));
+            color: white;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl), var(--shadow-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border: 2px solid var(--violet-500);
+            background: transparent;
+            color: var(--violet-600);
+            border-radius: var(--radius-md);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--violet-500);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Game Info Card */
+        .game-info {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .game-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--violet-600);
+            font-weight: 700;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--slate-600);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--violet-600);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-container {
+                padding: var(--spacing-md);
+            }
+
+            .glass-card {
+                padding: var(--spacing-md);
+            }
+
+            .control-btn {
+                padding: var(--spacing-md);
+                font-size: 1rem;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--violet-500), var(--sky-500));
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--violet-600), var(--sky-600));
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: var(--spacing-2xl);
+            font-size: 1.5rem;
+            color: var(--slate-600);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Game Configuration
+        const GRID_DATA = [
+            ['S', '.', '.', '.', '#', '.', '.', '.', '.', '.'],
+            ['.', '#', '#', '.', '#', '.', '#', '#', '.', '.'],
+            ['.', '.', '.', '.', '.', '.', '.', '#', '.', '.'],
+            ['#', '.', '#', '#', '#', '.', '.', '#', '.', '.'],
+            ['.', '.', '.', '.', '#', '.', '.', '.', '.', '.'],
+            ['.', '#', '.', '.', '#', '#', '#', '.', '#', '.'],
+            ['.', '#', '.', '.', '.', '.', '.', '.', '#', '.'],
+            ['.', '#', '#', '#', '#', '.', '#', '.', '.', '.'],
+            ['.', '.', '.', '.', '.', '.', '.', '#', '#', '.'],
+            ['.', '.', '#', '.', '#', '.', '.', '.', '.', 'E']
+        ];
+
+        const START_POS = [0, 0];
+        const EXIT_POS = [9, 9];
+
+        function EvoRulesGame() {
+            const [playerPos, setPlayerPos] = useState(START_POS);
+            const [energy, setEnergy] = useState(100);
+            const [moves, setMoves] = useState(0);
+            const [backtracks, setBacktracks] = useState(0);
+            const [gameStatus, setGameStatus] = useState('playing'); // 'playing', 'won', 'lost'
+            const [message, setMessage] = useState('Welcome! Use WASD or buttons to move 🎮');
+            const [moveHistory, setMoveHistory] = useState([]);
+            const [showModal, setShowModal] = useState(false);
+
+            // Keyboard controls
+            useEffect(() => {
+                const handleKeyDown = (e) => {
+                    if (gameStatus !== 'playing') return;
+                    
+                    const key = e.key.toLowerCase();
+                    if (key === 'w') handleMove('up');
+                    else if (key === 'a') handleMove('left');
+                    else if (key === 's') handleMove('down');
+                    else if (key === 'd') handleMove('right');
+                    else if (key === 'h') handleHint();
+                };
+
+                window.addEventListener('keydown', handleKeyDown);
+                return () => window.removeEventListener('keydown', handleKeyDown);
+            }, [playerPos, energy, gameStatus]);
+
+            const isValidMove = (row, col) => {
+                if (row < 0 || row >= 10 || col < 0 || col >= 10) return false;
+                if (GRID_DATA[row][col] === '#') return false;
+                return true;
+            };
+
+            const handleMove = (direction) => {
+                if (gameStatus !== 'playing') return;
+
+                const directionMap = {
+                    'up': [-1, 0, '↑'],
+                    'down': [1, 0, '↓'],
+                    'left': [0, -1, '←'],
+                    'right': [0, 1, '→']
+                };
+
+                const [rowDelta, colDelta, symbol] = directionMap[direction];
+                const newRow = playerPos[0] + rowDelta;
+                const newCol = playerPos[1] + colDelta;
+
+                if (!isValidMove(newRow, newCol)) {
+                    setMessage(`🚫 Cannot move ${symbol} - Path blocked!`);
+                    setTimeout(() => setMessage(''), 2500);
+                    return;
+                }
+
+                const moveCost = 1;
+
+                if (energy < moveCost) {
+                    setMessage('⚠️ Out of energy! Game Over!');
+                    setGameStatus('lost');
+                    setShowModal(true);
+                    return;
+                }
+
+                // Check for backtrack
+                if (moveHistory.length > 0) {
+                    const lastPos = moveHistory[moveHistory.length - 1];
+                    if (lastPos[0] === newRow && lastPos[1] === newCol) {
+                        setBacktracks(prev => prev + 1);
+                    }
+                }
+
+                // Update game state
+                setMoveHistory(prev => [...prev, playerPos]);
+                setPlayerPos([newRow, newCol]);
+                setEnergy(prev => prev - moveCost);
+                setMoves(prev => prev + 1);
+                setMessage(`Moved ${symbol} | Energy: -${moveCost} ⚡`);
+
+                // Check win condition
+                if (newRow === EXIT_POS[0] && newCol === EXIT_POS[1]) {
+                    setGameStatus('won');
+                    setShowModal(true);
+                }
+            };
+
+            const handleHint = () => {
+                const rowDiff = EXIT_POS[0] - playerPos[0];
+                const colDiff = EXIT_POS[1] - playerPos[1];
+
+                let direction = '';
+                if (Math.abs(rowDiff) > Math.abs(colDiff)) {
+                    direction = rowDiff > 0 ? 'DOWN ↓' : 'UP ↑';
+                } else {
+                    direction = colDiff > 0 ? 'RIGHT →' : 'LEFT ←';
+                }
+
+                const distance = Math.abs(rowDiff) + Math.abs(colDiff);
+                setMessage(`💡 Hint: Try ${direction} | Distance: ~${distance} moves`);
+                setTimeout(() => setMessage(''), 4000);
+            };
+
+            const resetGame = () => {
+                setPlayerPos(START_POS);
+                setEnergy(100);
+                setMoves(0);
+                setBacktracks(0);
+                setGameStatus('playing');
+                setMessage('New game started! Good luck! 🎮');
+                setMoveHistory([]);
+                setShowModal(false);
+            };
+
+            const getCellClass = (row, col) => {
+                const cell = GRID_DATA[row][col];
+                if (playerPos[0] === row && playerPos[1] === col) return 'cell player';
+                if (cell === '#') return 'cell wall';
+                if (cell === 'S') return 'cell start';
+                if (cell === 'E') return 'cell exit';
+                return 'cell';
+            };
+
+            const getCellContent = (row, col) => {
+                if (playerPos[0] === row && playerPos[1] === col) return '🎮';
+                const cell = GRID_DATA[row][col];
+                if (cell === 'S') return '🚀';
+                if (cell === 'E') return '🎯';
+                if (cell === '#') return '🧱';
+                return '';
+            };
+
+            return (
+                <div className="app-container">
+                    <header className="header">
+                        <div className="logo-container">
+                            <h1 className="logo">
+                                <span className="logo-icon">🎮</span> EvoRules
+                            </h1>
+                        </div>
+                        <p className="tagline">Navigate the adaptive grid to victory</p>
+                    </header>
+
+                    <div className="game-layout">
+                        {/* Main Game Area */}
+                        <div className="glass-card">
+                            <div className="game-board">
+                                <div className="grid">
+                                    {GRID_DATA.map((row, rowIndex) =>
+                                        row.map((cell, colIndex) => (
+                                            <div
+                                                key={`${rowIndex}-${colIndex}`}
+                                                className={getCellClass(rowIndex, colIndex)}
+                                            >
+                                                {getCellContent(rowIndex, colIndex)}
+                                            </div>
+                                        ))
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="controls-section">
+                                <div className="control-pad">
+                                    <div className="control-grid">
+                                        <button 
+                                            className="control-btn up" 
+                                            onClick={() => handleMove('up')}
+                                            disabled={gameStatus !== 'playing'}
+                                        >
+                                            ↑
+                                        </button>
+                                        <button 
+                                            className="control-btn left" 
+                                            onClick={() => handleMove('left')}
+                                            disabled={gameStatus !== 'playing'}
+                                        >
+                                            ←
+                                        </button>
+                                        <button 
+                                            className="control-btn down" 
+                                            onClick={() => handleMove('down')}
+                                            disabled={gameStatus !== 'playing'}
+                                        >
+                                            ↓
+                                        </button>
+                                        <button 
+                                            className="control-btn right" 
+                                            onClick={() => handleMove('right')}
+                                            disabled={gameStatus !== 'playing'}
+                                        >
+                                            →
+                                        </button>
+                                        <button 
+                                            className="control-btn hint" 
+                                            onClick={handleHint}
+                                            disabled={gameStatus !== 'playing'}
+                                        >
+                                            💡
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {message && (
+                                    <div className="message-box">
+                                        {message}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Sidebar */}
+                        <div className="sidebar">
+                            <div className="stat-card">
+                                <div className="stat-header">
+                                    <span className="stat-icon">⚡</span>
+                                    <span className="stat-title">Energy</span>
+                                </div>
+                                <div className="stat-value">{energy}/100</div>
+                                <div className="energy-bar-container">
+                                    <div className="energy-bar">
+                                        <div 
+                                            className="energy-fill" 
+                                            style={{ width: `${energy}%` }}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="stat-card">
+                                <div className="stat-header">
+                                    <span className="stat-icon">📊</span>
+                                    <span className="stat-title">Moves</span>
+                                </div>
+                                <div className="stat-value">{moves}</div>
+                            </div>
+
+                            <div className="stat-card">
+                                <div className="stat-header">
+                                    <span className="stat-icon">📍</span>
+                                    <span className="stat-title">Position</span>
+                                </div>
+                                <div className="stat-value">
+                                    ({playerPos[0]},{playerPos[1]})
+                                </div>
+                            </div>
+
+                            <div className="stat-card">
+                                <div className="stat-header">
+                                    <span className="stat-icon">🔄</span>
+                                    <span className="stat-title">Backtracks</span>
+                                </div>
+                                <div className="stat-value">{backtracks}</div>
+                            </div>
+
+                            <div className="game-info">
+                                <h3>🎯 Game Info</h3>
+                                <div className="info-item">
+                                    <span className="info-label">Goal</span>
+                                    <span className="info-value">Reach Exit</span>
+                                </div>
+                                <div className="info-item">
+                                    <span className="info-label">Controls</span>
+                                    <span className="info-value">WASD / Buttons</span>
+                                </div>
+                                <div className="info-item">
+                                    <span className="info-label">Hint</span>
+                                    <span className="info-value">Press H / 💡</span>
+                                </div>
+                            </div>
+
+                            <button 
+                                className="btn-primary" 
+                                onClick={resetGame}
+                                style={{ width: '100%' }}
+                            >
+                                🔄 Reset Game
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Win/Lose Modal */}
+                    {showModal && (
+                        <div className="modal-overlay" onClick={() => setShowModal(false)}>
+                            <div className="modal" onClick={(e) => e.stopPropagation()}>
+                                <div className="modal-icon">
+                                    {gameStatus === 'won' ? '🎉' : '😢'}
+                                </div>
+                                <h2>
+                                    {gameStatus === 'won' ? 'Victory!' : 'Game Over'}
+                                </h2>
+                                <p>
+                                    {gameStatus === 'won' 
+                                        ? `Amazing! You reached the exit in ${moves} moves, using ${100 - energy} energy. ${backtracks > 0 ? `You backtracked ${backtracks} times.` : 'Perfect navigation!'}`
+                                        : 'Out of energy! Plan your route more carefully next time.'
+                                    }
+                                </p>
+                                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                                    <button className="btn-primary" onClick={resetGame}>
+                                        🎮 Play Again
+                                    </button>
+                                    <button className="btn-secondary" onClick={() => setShowModal(false)}>
+                                        View Board
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // Render the app
+        ReactDOM.render(<EvoRulesGame />, document.getElementById('root'));
+    </script>
+</body>
+</html>

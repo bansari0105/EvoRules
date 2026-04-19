@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvoRules - Backend Connected</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            margin: 1.5rem 0;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            margin: 0.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .divider {
+            margin: 2rem 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 EvoRules</h1>
+        <p style="font-size: 1.3rem; margin-bottom: 1rem;">The Adaptive Grid Game</p>
+        
+        <div class="status">
+            <span class="dot"></span>
+            <span><strong>Backend Connected</strong></span>
+        </div>
+
+        <div class="info-box">
+            <strong>✅ Your Flask API is running!</strong>
+            <strong>🤖 RL Agent: Active</strong>
+            <strong>🎯 Python Backend: Connected</strong>
+        </div>
+
+        <p style="font-size: 1.1rem; margin: 1.5rem 0;">
+            Backend is ready. Now open the game UI!
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">
+            <strong>🎯 To Play:</strong>
+        </p>
+        
+        <p style="margin-bottom: 1rem;">
+            Open this file in your browser:
+        </p>
+        
+        <code>frontend/evo_rules_premium.html</code>
+
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.9;">
+            The beautiful UI will automatically connect to this backend!
+        </p>
+    </div>
+
+    <script>
+        // Verify API connection
+        fetch('http://localhost:5000/api/grid')
+            .then(res => res.json())
+            .then(data => console.log('✅ API Connected:', data))
+            .catch(err => console.error('❌ API Error:', err));
+    </script>
+</body>
+</html>

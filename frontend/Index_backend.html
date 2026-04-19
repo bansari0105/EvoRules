@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvoRules - Backend Connected ✨</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Use same premium styling from evo-rules-premium.html */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --violet-500: #8b5cf6; --violet-600: #7c3aed;
+            --sky-500: #0ea5e9; --emerald-500: #10b981;
+            --pink-500: #ec4899; --amber-500: #f59e0b;
+            --rose-500: #f43f5e; --slate-600: #475569;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fce7f3 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--violet-600), var(--sky-500), var(--pink-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .api-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-dot.connected { background: var(--emerald-500); }
+        .status-dot.disconnected { background: var(--rose-500); }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.5rem;
+        }
+        
+        .error-card {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .btn-primary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--violet-500), var(--violet-600));
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139,92,246,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const API_URL = 'http://localhost:5000/api';
+        const SESSION_ID = 'player_' + Date.now();
+
+        function App() {
+            const [connected, setConnected] = useState(false);
+            const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+                // Test connection
+                fetch(`${API_URL}/grid`)
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('✅ Backend connected!', data);
+                        setConnected(true);
+                        setLoading(false);
+                    })
+                    .catch(err => {
+                        console.error('❌ Backend not available:', err);
+                        setConnected(false);
+                        setLoading(false);
+                    });
+            }, []);
+
+            if (loading) {
+                return (
+                    <div className="app-container">
+                        <div className="loading">
+                            🎮 Connecting to backend...
+                        </div>
+                    </div>
+                );
+            }
+
+            if (!connected) {
+                return (
+                    <div className="app-container">
+                        <div className="error-card">
+                            <h2 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--rose-500)' }}>
+                                ⚠️ Backend Server Not Running
+                            </h2>
+                            <p style={{ marginBottom: '1.5rem', color: 'var(--slate-600)' }}>
+                                Please start the Python backend server first.
+                            </p>
+                            <div style={{ background: '#f1f5f9', padding: '1rem', borderRadius: '10px', marginBottom: '1.5rem', textAlign: 'left' }}>
+                                <strong>Start the backend:</strong>
+                                <pre style={{ marginTop: '0.5rem', fontFamily: 'monospace' }}>python api_server.py</pre>
+                            </div>
+                            <button className="btn-primary" onClick={() => window.location.reload()}>
+                                🔄 Retry Connection
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="app-container">
+                    <div className="header">
+                        <h1 className="logo">🎮 EvoRules</h1>
+                        <div className="api-status">
+                            <span className="status-dot connected"></span>
+                            <span>Backend Connected</span>
+                            <span style={{ marginLeft: '0.5rem', padding: '0.25rem 0.5rem', background: 'var(--emerald-500)', color: 'white', borderRadius: '6px', fontSize: '0.75rem' }}>
+                                🤖 RL Active
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div style={{ textAlign: 'center', padding: '2rem' }}>
+                        <h2>✅ Backend Successfully Connected!</h2>
+                        <p style={{ marginTop: '1rem', fontSize: '1.1rem', color: 'var(--slate-600)' }}>
+                            Your Python game logic with RL is running.<br/>
+                            Open this file to see the full UI with API integration.
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
